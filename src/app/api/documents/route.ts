@@ -46,12 +46,12 @@ export async function POST(request: Request) {
       );
     }
 
-    if (file.size === 0 || file.size > 10 * 1024 * 1024) {
-      return NextResponse.json(
-        { error: "PDF must be between 1 byte and 10 MB." },
-        { status: 400 }
-      );
-    }
+    if (file.size === 0 || file.size > 4 * 1024 * 1024) {
+  return NextResponse.json(
+    { error: "PDF must be between 1 byte and 4 MB." },
+    { status: 400 }
+  );
+}
 
     const buffer = Buffer.from(await file.arrayBuffer());
 
