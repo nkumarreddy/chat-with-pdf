@@ -1,8 +1,19 @@
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+
+  --background: #080b14;
+  --foreground: #f8fafc;
+  --surface: #111827;
+  --primary: #8b5cf6;
+  --accent: #6366f1;
+  --muted: #94a3b8;
+  --border: #263247;
+
+  --font-geist-sans: Arial, Helvetica, sans-serif;
+  --font-geist-mono: Consolas, monospace;
 }
 
 @theme inline {
@@ -12,15 +23,394 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  min-height: 100vh;
+  margin: 0;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+
+  background:
+    radial-gradient(
+      ellipse at 10% 0%,
+      rgba(139, 92, 246, 0.15),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 90% 10%,
+      rgba(99, 102, 241, 0.12),
+      transparent 40%
+    ),
+    #080b14;
+}
+
+/* Interactive cursor */
+
+button:not(:disabled),
+a,
+select,
+summary,
+[role="button"],
+input[type="file"]::file-selector-button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Smooth hover transitions */
+
+button,
+a,
+input,
+textarea,
+select {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease,
+    color 0.2s ease;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+
+button:not(:disabled):active {
+  transform: translateY(0);
+}
+
+/* Keyboard accessibility */
+
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* Input styling */
+
+input,
+textarea,
+select {
+  color: #f8fafc;
+  border-color: var(--border);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #64748b;
+}
+
+/* Text selection */
+
+::selection {
+  background: #7c3aed;
+  color: white;
+}
+
+/* Custom scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8b5cf6;
+}
+
+/* Reusable glass card */
+
+.glass-card {
+  background: rgba(17, 24, 39, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Gradient button */
+
+.gradient-button {
+  background: linear-gradient(
+    135deg,
+    #7c3aed,
+    #4f46e5
+  );
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.gradient-button:not(:disabled):hover {
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.35);
+}
+
+/* Gradient text */
+
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    #c4b5fd,
+    #818cf8,
+    #60a5fa
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Entrance animation */
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+/* =========================================
+   AI ANSWER MARKDOWN STYLING
+========================================= */
+
+.markdown-content {
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+/* Headings */
+
+.markdown-content h1,
+.markdown-content h2,
+.markdown-content h3,
+.markdown-content h4,
+.markdown-content h5,
+.markdown-content h6 {
+  color: #f8fafc;
+  font-weight: 700;
+  line-height: 1.4;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.markdown-content h1 {
+  font-size: 1.65rem;
+}
+
+.markdown-content h2 {
+  font-size: 1.35rem;
+}
+
+.markdown-content h3 {
+  font-size: 1.15rem;
+}
+
+.markdown-content h4 {
+  font-size: 1rem;
+}
+
+/* Paragraphs */
+
+.markdown-content p {
+  margin: 0.75rem 0;
+}
+
+/* Bold and italic */
+
+.markdown-content strong {
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+.markdown-content em {
+  color: #cbd5e1;
+}
+
+/* Bullet points and numbered lists */
+
+.markdown-content ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.markdown-content ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 1rem 0;
+}
+
+.markdown-content li {
+  margin: 0.4rem 0;
+  padding-left: 0.25rem;
+}
+
+.markdown-content li::marker {
+  color: #a78bfa;
+}
+
+/* Inline code */
+
+.markdown-content code {
+  background: rgba(139, 92, 246, 0.12);
+  color: #c4b5fd;
+  padding: 0.2rem 0.4rem;
+  border-radius: 5px;
+  font-family: Consolas, monospace;
+  font-size: 0.85em;
+}
+
+/* Code blocks */
+
+.markdown-content pre {
+  background: #080b14;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 1rem;
+  margin: 1rem 0;
+  overflow-x: auto;
+  max-width: 100%;
+  white-space: pre;
+}
+
+.markdown-content pre code {
+  background: transparent;
+  padding: 0;
+  color: #e2e8f0;
+  font-size: 0.85rem;
+}
+
+/* Tables */
+
+.markdown-content table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+}
+
+.markdown-content th {
+  background: rgba(139, 92, 246, 0.15);
+  color: #ddd6fe;
+  font-weight: 600;
+  text-align: left;
+}
+
+.markdown-content th,
+.markdown-content td {
+  border: 1px solid #334155;
+  padding: 0.75rem;
+}
+
+.markdown-content tr:nth-child(even) {
+  background: rgba(30, 41, 59, 0.4);
+}
+
+/* Quotes */
+
+.markdown-content blockquote {
+  border-left: 3px solid #8b5cf6;
+  background: rgba(139, 92, 246, 0.06);
+  color: #cbd5e1;
+  padding: 0.75rem 1rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+}
+
+/* Links */
+
+.markdown-content a {
+  color: #a78bfa;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.markdown-content a:hover {
+  color: #ddd6fe;
+}
+
+/* Horizontal divider */
+
+.markdown-content hr {
+  border: none;
+  border-top: 1px solid #334155;
+  margin: 1.5rem 0;
+}
+
+/* Images */
+
+.markdown-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Task lists */
+
+.markdown-content input[type="checkbox"] {
+  accent-color: #8b5cf6;
+  margin-right: 0.5rem;
+}
+
+/* Remove unnecessary outer spacing */
+
+.markdown-content > :first-child {
+  margin-top: 0;
+}
+
+.markdown-content > :last-child {
+  margin-bottom: 0;
 }
